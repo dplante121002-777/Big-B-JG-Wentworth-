@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ClosenStein v19.3 — Master Cockpit (GitHub)</title>
+
+<style>
+:root{
+--jg-green:#0bb852;
+--jg-deep:#0a7a3a;
+--bg:#f5fbf7;
+--card:#ffffff;
+--line:#dbe8df;
+--text:#102316;
+--muted:#6c7a71;
+--warn:#ffb100;
+--danger:#ef4444;
+--info:#2563eb;
+--shadow: 0 10px 22px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+font-size:17px;
+}
+header{
+display:flex;align-items:center;gap:12px;
+padding:10px 14px;border-bottom:1px solid var(--line);
+background:#fff;position:sticky;top:0;z-index:40;
+}
+.logo{
+width:40px;height:40px;border-radius:10px;
+background:linear-gradient(135deg,var(--jg-green),var(--jg-deep));
+display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;
+user-select:none;
+}
+h1{margin:0;font-size:18px;line-height:1.1}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+.container{max-width:1080px;margin:14px auto 40px;padding:0 12px 16px}
+
+.topbar{
+display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;
+box-shadow:var(--shadow);margin-bottom:10px;
+}
+.topbar-left{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.topbar-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.mini{
+font-size:12px;color:var(--muted);
+background:#f7fbf8;border:1px solid var(--line);
+padding:6px 10px;border-radius:999px;
+display:flex;gap:8px;align-items:center;
+}
+.mini input{
+width:150px;
+padding:6px 10px;
+border-radius:999px;
+border:1px solid #ccd8cf;
+font-size:12px;
+}
+
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tab-btn{
+border-radius:999px;border:1px solid var(--line);
+padding:7px 13px;font-size:14px;cursor:pointer;
+background:#f3faf6;color:var(--muted);
+}
+.tab-btn.active{
+background:var(--jg-deep);color:#fff;border-color:var(--jg-deep);font-weight:750;
+}
+
+.card{
+background:var(--card);border-radius:14px;border:1px solid var(--line);
+padding:14px 15px;margin-bottom:10px;box-shadow:var(--shadow);
+}
+h2{margin:0 0 6px;font-size:17px}
+h3{margin:12px 0 6px;font-size:15px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 8px}
+
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.col{flex:1 1 220px}
+
+label{font-size:14px;font-weight:650;display:block;margin-bottom:4px}
+input, select, textarea{
+width:100%;padding:8px 10px;border-radius:12px;
+border:1px solid #ccd8cf;font-size:15px;font-family:inherit;background:#fff;
+}
+textarea{min-height:230px;resize:vertical;font-size:13px;line-height:1.4;white-space:pre-wrap}
+
+.quick-btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.quick-btn{
+flex:1 1 140px;border-radius:999px;border:1px solid var(--line);
+padding:8px 10px;font-size:13px;cursor:pointer;
+background:#e9f8ef;color:#0a5230;font-weight:700;text-align:center
+}
+.quick-btn.secondary{background:#f4f6fb;color:#23304f}
+.quick-btn.danger{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+
+.btn{
+border:none;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;
+display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.btn-primary{background:linear-gradient(135deg,var(--jg-green),var(--jg-deep));color:#fff}
+.btn-ghost{background:#f0f5f2;color:var(--text);border:1px solid var(--line)}
+.btn-danger{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+
+.script-box{
+border-radius:12px;border:1px dashed var(--line);
+background:#fafdfb;padding:10px 12px;font-size:14px;white-space:pre-wrap
+}
+.quote-highlight{
+border-radius:12px;border:2px solid var(--warn);
+background:#fff9e6;padding:10px 12px;font-size:14px;white-space:pre-wrap
+}
+
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:#f5faf7;margin-right:4px;margin-bottom:3px}
+.badge.green{background:#e8fbf0;border-color:#c6e8d0;color:#0a7a3a;font-weight:800}
+.badge.info{background:#dbeafe;border-color:#bfdbfe;color:#1d4ed8;font-weight:700}
+.badge.danger{background:#fee2e2;border-color:#fecaca;color:#b91c1c;font-weight:750}
+.badge.warn{background:#fff7da;border-color:#fde68a;color:#7a4b00;font-weight:800}
+
+.checkgrid{display:grid;grid-template-columns:20px 1fr;gap:8px 10px;align-items:start}
+.checkgrid input[type=checkbox]{margin-top:3px;transform:scale(1.05)}
+
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+.gate-warning{
+display:none;margin-top:10px;border-radius:12px;border:2px solid var(--danger);
+background:#fff1f2;padding:10px 12px;font-size:13px;white-space:pre-wrap
+}
+
+.fl-warning{
+margin-top:8px;border-radius:12px;border:2px solid var(--warn);
+background:#fff7da;padding:10px 12px;font-size:13px;display:none;white-space:pre-wrap
+}
+
+.card-footer{
+margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+}
+.tiny{font-size:11px;color:var(--muted)}
+.divider{margin:12px 0;border:none;border-top:1px solid var(--line)}
+.divider-warn{margin:12px 0;border:none;border-top:2px solid var(--warn)}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">JG</div>
+  <div>
+    <h1>ClosenStein v19.3 — Master Cockpit</h1>
+    <div class="sub">Opener → Soft Pull → Import → Reality Qs → SalesTool → Enroll → Recording → Agreement → Script 7 (TEXT)</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TOP BAR (CLEAN) -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="mini">
+        <strong>Rep:</strong>
+        <input id="repNameGlobal" placeholder="David" />
+        <span class="badge info" id="repNameBadge">Not set</span>
+      </div>
+
+      <div class="mini">
+        <strong>Client:</strong>
+        <input id="clientNameGlobal" placeholder="Michael" />
+        <span class="badge info" id="clientNameBadge">Not set</span>
+      </div>
+
+      <span class="mini"><strong>State:</strong> <span id="topStateText">Florida</span></span>
+      <span class="mini"><strong>Model:</strong> <span id="topModelText">Standard</span></span>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn btn-ghost" type="button" onclick="jumpToTab('openTab')">Opener</button>
+      <button class="btn btn-ghost" type="button" onclick="jumpToTab('salesToolTab')">SalesTool</button>
+      <button class="btn btn-ghost" type="button" onclick="jumpToTab('enrollTab')">Enroll</button>
+      <button class="btn btn-ghost" type="button" onclick="jumpToTab('emailTab')">Script 7</button>
+      <button class="btn btn-danger" type="button" onclick="resetCall()">Reset</button>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="openTab">1) Opener</button>
+    <button class="tab-btn" data-tab="salesToolTab">2) Post-Credit → SalesTool</button>
+    <button class="tab-btn" data-tab="enrollTab">3) Enroll Process</button>
+    <button class="tab-btn" data-tab="stateTab">4) State / Legal</button>
+    <button class="tab-btn" data-tab="objTab">5) Objections</button>
+    <button class="tab-btn" data-tab="emailTab">6) Script 7 (TEXT)</button>
+  </div>
+
+  <!-- 1) OPENER -->
+  <div id="openTab" class="tab-content active">
+    <div class="card">
+      <h2>Opener (Pre-Credit)</h2>
+      <p class="hint">Pick state → read what appears. Keep it short. Ask. Pause. Shut up.</p>
+
+      <div class="row" style="margin-bottom:10px">
+        <div class="col">
+          <label for="openStateSel">Client State (Pre-Credit)</label>
+          <select id="openStateSel"></select>
+        </div>
+        <div class="col">
+          <label>Status</label>
+          <div class="badge green" id="openStateMode">Model: —</div>
+          <div class="badge info" id="openStateNote">Pre-Credit: —</div>
+        </div>
+      </div>
+
+      <div class="quote-highlight" id="openNSLBox">Select the client’s state above.</div>
+
+      <hr class="divider" />
+
+      <h3>Quick Buttons</h3>
+      <div class="quick-btn-row">
+        <button class="quick-btn" data-open="main">Main Opener</button>
+        <button class="quick-btn secondary" data-open="softpull">Soft Pull Authorization</button>
+        <button class="quick-btn secondary" data-open="nextsteps">After YES → What to do next</button>
+        <button class="quick-btn secondary" data-open="transition">Transition (to screen / next tab)</button>
+      </div>
+
+      <div class="script-box" id="openScript">Tap “Main Opener”.</div>
+
+      <div class="card-footer">
+        <div class="tiny">If you explain, you lose. One question. One pause.</div>
+        <button class="btn btn-ghost" type="button" onclick="copyText('openScript')">Copy Current</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2) POST-CREDIT → SALESTOOL -->
+  <div id="salesToolTab" class="tab-content">
+    <div class="card">
+      <h2>Post-Credit → SalesTool (Your New Flow)</h2>
+      <p class="hint">No verify section. Start with Reality questions while loading. Then send link + lock quote.</p>
+
+      <h3>1) Reality Questions (verbatim discipline)</h3>
+      <div class="quote-highlight">
+“While we’re waiting here, I want to understand the situation so I don’t make assumptions.”
+
+1) “How did this start — what was going on when the debt began?”
+(quiet)
+
+2) “When you pay each month… does it feel like it’s mostly interest?”
+(quiet)
+
+3) “How have savings been lately?”
+(quiet)
+
+4) “Any major purchases in the next six months — home, car, anything?”
+(quiet)
+
+5) “Are these cards still used daily… or are they basically bills now?”
+(quiet)
+      </div>
+
+      <h3>2) Transition + Send SalesTool Link</h3>
+      <div class="quote-highlight">
+“Now I’m going to send a secure link so you can see what I see on the screen.”
+
+→ CLICK Calculator tab
+→ Click Full Circle
+→ Click Half Circle (lock quote)
+→ Click Check and make sure it’s locked
+
+Then hit the Envelope Icon:
+Send SalesTool invite (Email + Text)
+
+Ask customer to look for email invitation
+Then you → Open Hello screen, wait for their name, then connect
+      </div>
+
+      <h3>3) Screen Control</h3>
+      <div class="quote-highlight">
+“Turn your phone sideways so it fills the screen.
+
+I’m only using two tabs:
+• Your credit report
+• Your future savings
+
+That way you see it, not just hear it.”
+      </div>
+
+      <h3>4) No-Loan Frame + Good News Pivot</h3>
+      <div class="quote-highlight">
+“You didn’t qualify for loan options — mostly utilization/risk.
+
+But I do have good news.
+
+What the approval is for is our interest-free debt restructuring pathway:
+• We work directly with creditors
+• We stop future compounding interest
+• And often reduce principal too
+
+So instead of paying interest, you pay balances down.”
+      </div>
+
+      <h3>5) Two Conditions</h3>
+      <div class="quote-highlight">
+Two conditions so there are no surprises:
+
+1) No more charging once the first deposit runs.
+
+2) Short-term credit impact can happen early while accounts are worked — temporary.
+As balances drop, most clients are stronger long-term.
+
+Goal: an end date.
+      </div>
+
+      <div class="card-footer">
+        <div class="tiny">When they stall, don’t explain. Ask one question and pause.</div>
+        <button class="btn btn-ghost" type="button" onclick="copySelectionOr('salesToolTab')">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3) ENROLL (NEW PROCESS) -->
+  <div id="enrollTab" class="tab-content">
+    <div class="card">
+      <h2>Enroll Process (Expense Report → ACH → Pre-Review → Recording → Agreement)</h2>
+      <p class="hint">Do it in order. If budget isn’t positive $75+, it’s NO GO.</p>
+
+      <h3>Step 1 — Expense Report (Budget Tab in SalesTool)</h3>
+      <div class="quote-highlight">
+Ok so lets do a quick expense report...
+
+“When you get paid is it this Friday or next?”
+(pause)
+
+“Thank you — after taxes, what does your paycheck come out too?”
+(pause)
+
+(if it’s bi-weekly multiply by 26 then divide by 12 to get Monthly income)
+
+Fill out ALL fields.
+The ones with nothing have to be Zero (cannot be left blank)
+
+Then fill out the Hardship Dropdown and Type in Reason
+
+Then hit SAVE button
+
+(NOTE make sure you are at least $75 or more positive or NO GO)
+      </div>
+
+      <hr class="divider" />
+
+      <h3>Step 2 — ACH Tab</h3>
+
+      <div class="quote-highlight">1) First Deposit / Pay Date</div>
+      <div class="script-box">“Which paycheck feels safest for the first deposit?”</div>
+
+      <div class="checkgrid" style="margin-top:10px">
+        <input type="checkbox" id="ach1"><label for="ach1">Confirm pay schedule</label>
+        <input type="checkbox" id="ach2"><label for="ach2">Choose paycheck that feels safest</label>
+        <input type="checkbox" id="ach3"><label for="ach3">Set first draft date (7–14 days out)</label>
+        <input type="checkbox" id="ach4"><label for="ach4">Repeat date + amount back</label>
+      </div>
+
+      <div class="quote-highlight" style="margin-top:12px">2) Banking Details</div>
+      <div class="script-box">
+“Quick recap: we agreed the deposit fits your budget, builds your dedicated account, and nothing happens without your approval.
+
+We use the same checking you already pay bills from.
+
+Read me the routing number — I’ll repeat it back slowly.”
+      </div>
+
+      <div class="checkgrid" style="margin-top:10px">
+        <input type="checkbox" id="achb1"><label for="achb1">Bank name</label>
+        <input type="checkbox" id="achb2"><label for="achb2">Routing number (repeat back)</label>
+        <input type="checkbox" id="achb3"><label for="achb3">Account number (repeat back)</label>
+        <input type="checkbox" id="achb4"><label for="achb4">Confirm checking (not savings)</label>
+      </div>
+
+      <hr class="divider-warn" />
+
+      <h3>Step 3 — PRE-ENROLLMENT REVIEW (mandatory — first month)</h3>
+
+      <div class="quote-highlight">
+Send ALL enrollments to pre-review BEFORE sending the agreement (first month).
+Email: <strong>enrollmentprereview@jgwentworth.com</strong>
+CC: <strong>your manager email, and Director email</strong>
+
+Exception: After 6pm ET / weekends → follow guidelines.
+      </div>
+
+      <div class="row" style="margin-top:10px">
+        <div class="col">
+          <label for="pr_pid">Prospect ID</label>
+          <input id="pr_pid" placeholder="123456789" />
+        </div>
+        <div class="col">
+          <label for="pr_mgr">Manager Email (CC)</label>
+          <input id="pr_mgr" placeholder="manager@jgwentworth.com" />
+        </div>
+        <div class="col">
+          <label for="pr_dir">Director Email (CC)</label>
+          <input id="pr_dir" placeholder="director@jgwentworth.com" />
+        </div>
+      </div>
+
+      <div class="checkgrid" style="margin-top:10px">
+        <input type="checkbox" id="pr1"><label for="pr1">Prospect ID in subject line</label>
+        <input type="checkbox" id="pr2"><label for="pr2">Confirm no litigation</label>
+        <input type="checkbox" id="pr3"><label for="pr3">Confirm good-faith payments</label>
+        <input type="checkbox" id="pr4"><label for="pr4">Confirmed address matches file</label>
+        <input type="checkbox" id="pr5"><label for="pr5">Manager approvals confirmed (Under 1k approved by Director)</label>
+        <input type="checkbox" id="pr7"><label for="pr7">Notes added (reviewer context)</label>
+      </div>
+
+      <div class="checkgrid" style="margin-top:10px">
+        <input type="checkbox" id="pr_afterhours">
+        <label for="pr_afterhours"><strong>After 6pm ET or Weekend</strong> — guidelines allow proceeding without pre-review</label>
+      </div>
+
+      <div class="quick-btn-row" style="margin-top:10px">
+        <button class="btn btn-primary" type="button" onclick="buildPreReviewEmail()">Build Pre-Review Email</button>
+        <button class="btn btn-ghost" type="button" onclick="copyPreReviewEmail()">Copy Pre-Review Email</button>
+      </div>
+
+      <textarea id="preReviewEmailBox" placeholder="Pre-review email will appear here…"></textarea>
+
+      <div class="gate-warning" id="preReviewWarning"><strong>STOP — PRE-REVIEW NOT COMPLETE.</strong>
+Do NOT send agreement until:
+• Checklist complete AND email sent/CC’d, OR
+• After-hours/weekend AND guidelines allow proceeding.</div>
+
+      <hr class="divider" />
+
+      <h3>Step 4 — Recording</h3>
+      <div class="quote-highlight">
+“Because you’re in [STATE], there’s a specific disclosure/recording I need to play so everything is compliant.”
+
+Confirm state model:
+NSL → Play NSL Recording
+AADR/Standard → Play AADR Recording
+WV → Play WV Recording
+
+Florida only: read FL block before agreement
+      </div>
+
+      <hr class="divider" />
+
+      <h3>Step 5 — Send Agreement (Only after Pre-Review Approval)</h3>
+
+      <div class="quote-highlight">
+Before Sending agreement make sure:
+
+1) Details Tab has Clients Position/Employer/and # of Years filled in
+2) Budget Tab has Hardship Drop Down and Fill in reason Paragraph
+3) Warnings Tab open are pasted and saved:
+Confirmed No Lit
+Confirmed No GFP
+Confirmed Address
+
+Then Click Document Tab AFTER email from Pre Enrollment comes back approved
+
+Click RUN then click Ok (this emails out agreement)
+
+Open up your Email and in about 45 seconds to 3 minutes you will see the agreement sent out.
+Have client open their email and start signing.
+      </div>
+
+      <div class="checkgrid" style="margin-top:10px">
+        <input type="checkbox" id="ag1"><label for="ag1">Pre-review approved (or after-hours/weekend exception)</label>
+        <input type="checkbox" id="ag2"><label for="ag2">Details tab complete (Employer/Position/Years)</label>
+        <input type="checkbox" id="ag3"><label for="ag3">Hardship dropdown + reason paragraph saved</label>
+        <input type="checkbox" id="ag4"><label for="ag4">Warnings saved (No Lit / No GFP / Address)</label>
+        <input type="checkbox" id="ag5"><label for="ag5">Document Tab RUN → OK (agreement sent)</label>
+      </div>
+
+      <div class="card-footer">
+        <div class="tiny">If they stall here, do not explain. Ask one question and pause.</div>
+        <button class="btn btn-ghost" type="button" onclick="copySelectionOr('enrollTab')">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4) STATE / LEGAL -->
+  <div id="stateTab" class="tab-content">
+    <div class="card">
+
+      <h2>State / Legal Logic</h2>
+      <p class="hint">Pick state. Read what appears. Don’t freestyle compliance.</p>
+
+      <div class="row">
+        <div class="col">
+          <label for="stateSel">Client State</label>
+          <select id="stateSel"></select>
+        </div>
+        <div class="col">
+          <label>Snapshot</label>
+          <div class="badge green" id="modelBadge">Model: —</div>
+          <div class="badge info" id="feeBadge">Fee: —</div>
+          <div class="badge" id="dedBadge">Dedicated: —</div>
+        </div>
+      </div>
+
+      <h3>Recording to Play</h3>
+      <div class="script-box" id="recordingText">Select a state to see model + recording.</div>
+
+      <h3>Plan Snapshot</h3>
+      <div class="script-box" id="legalBox">Plan details appear here based on state.</div>
+
+      <h3>Full Live Script (Read Word-for-Word)</h3>
+      <div class="quote-highlight" id="liveStateScript">Pick a state above and read it.</div>
+
+      <div class="fl-warning" id="flWarning"><strong>FLORIDA ONLY — READ BEFORE SENDING AGREEMENT</strong>
+
+“You may give notice of cancellation to us in writing within 7 business days after receipt of the confirmation. Furthermore JG Wentworth’s policy allows you to cancel at any time and any unearned funds will be returned to you from your dedicated account.
+
+The license number issued by the Florida Department of Agriculture and Consumer Services for the commercial telephone seller is TC5615 and the salesperson TP116151. Our address is 1200 Morris Drive, Chesterbrook, PA 19087.”</div>
+    </div>
+  </div>
+
+  <!-- 5) OBJECTIONS -->
+  <div id="objTab" class="tab-content">
+    <div class="card">
+      <h2>Objection Toolkit</h2>
+      <p class="hint">Keep it short. Ask one question. Pause.</p>
+
+      <div class="quick-btn-row">
+        <button class="quick-btn secondary" data-obj="think">“I need to think about it”</button>
+        <button class="quick-btn secondary" data-obj="spouse">“I need to talk to my spouse”</button>
+        <button class="quick-btn secondary" data-obj="loan">“I only want a loan”</button>
+        <button class="quick-btn secondary" data-obj="creditDrop">“If my credit drops, no way”</button>
+        <button class="quick-btn danger" data-obj="stall">General Stall / Reset</button>
+      </div>
+
+      <div class="quote-highlight" id="objScript">Tap a button to load the response.</div>
+
+      <div class="card-footer">
+        <div class="tiny">If they say “think,” don’t explain. Send Script 7 text.</div>
+        <button class="btn btn-ghost" type="button" onclick="copyText('objScript')">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6) FOLLOW-UP TEXT (CUBANIZED) -->
+  <div id="emailTab" class="tab-content">
+    <div class="card">
+      <h2>Script 7 — Cuban Follow-Up (TEXT ONLY)</h2>
+      <p class="hint">Fill numbers → Generate → Copy → send as SMS. One CTA: reply “GO”.</p>
+
+      <div class="row">
+        <div class="col">
+          <label for="tx_name">Client Name</label>
+          <input id="tx_name" placeholder="Michael" />
+        </div>
+        <div class="col">
+          <label for="tx_rep">Rep Name</label>
+          <input id="tx_rep" placeholder="David" />
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="row">
+        <div class="col"><label for="tx_debt">Total Enrolled Debt ($)</label><input id="tx_debt" type="number" step="1" placeholder="109983"></div>
+        <div class="col"><label for="tx_current">Current Monthly Payment ($)</label><input id="tx_current" type="number" step="1" placeholder="2500"></div>
+        <div class="col"><label for="tx_years">Current Path Length (Years)</label><input id="tx_years" type="number" step="1" placeholder="10"></div>
+      </div>
+
+      <div class="row" style="margin-top:8px">
+        <div class="col"><label for="tx_future">Current Path Future Cost ($)</label><input id="tx_future" type="number" step="1" placeholder="160000"></div>
+        <div class="col"><label for="tx_program_cost">Estimated Program Cost ($)</label><input id="tx_program_cost" type="number" step="1" placeholder="8860"></div>
+        <div class="col"><label for="tx_months">Program Length (Months)</label><input id="tx_months" type="number" step="1" placeholder="60"></div>
+        <div class="col"><label for="tx_biweekly">Program Bi-Weekly Deposit ($)</label><input id="tx_biweekly" type="number" step="0.01" placeholder="113.60"></div>
+      </div>
+
+      <div class="quick-btn-row" style="margin:10px 0">
+        <button class="btn btn-primary" type="button" onclick="generateCubanText()">Generate Text</button>
+        <button class="btn btn-ghost" type="button" onclick="copyFollowUpText()">Copy Text</button>
+        <button class="btn btn-ghost" type="button" onclick="fillTextNamesFromTop()">Fill Names from Top</button>
+      </div>
+
+      <textarea id="textBox" placeholder="Text message will appear here…"></textarea>
+
+      <div class="card-footer">
+        <div class="tiny">Short. Numbers. Finish line. One CTA.</div>
+        <button class="btn btn-ghost" type="button" onclick="copyFollowUpText()">Copy Text</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* -----------------------------
+   Utilities
+----------------------------- */
+function fmt0(n){ return Number(n).toLocaleString('en-US',{maximumFractionDigits:0}); }
+
+function jumpToTab(tabId){
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".tab-content").forEach(c=>c.classList.remove("active"));
+  const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+  if(btn) btn.classList.add("active");
+  const tab = document.getElementById(tabId);
+  if(tab) tab.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function copyText(elId){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  const text = el.textContent || "";
+  copyPlain(text);
+}
+function copySelectionOr(tabId){
+  const sel = window.getSelection ? window.getSelection().toString() : "";
+  if(sel && sel.trim().length > 0) return copyPlain(sel.trim());
+  const tab = document.getElementById(tabId);
+  if(!tab) return;
+  copyPlain(tab.innerText || "");
+}
+async function copyPlain(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    alert("Copied.");
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position="fixed";
+    ta.style.left="-9999px";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    alert(ok ? "Copied." : "Copy failed — manually copy.");
+  }
+}
+
+/* -----------------------------
+   Name helpers
+----------------------------- */
+function getClientName(){
+  return (document.getElementById("clientNameGlobal")?.value || "").trim() || "Client Name";
+}
+function getRepName(){
+  return (document.getElementById("repNameGlobal")?.value || "").trim() || "Reps Name";
+}
+function syncClientName(){
+  const name = (document.getElementById("clientNameGlobal").value || "").trim();
+  const badge = document.getElementById("clientNameBadge");
+  if(name){
+    badge.className="badge green"; badge.textContent="Set";
+  }else{
+    badge.className="badge info"; badge.textContent="Not set";
+  }
+}
+function syncRepName(){
+  const name = (document.getElementById("repNameGlobal").value || "").trim();
+  const badge = document.getElementById("repNameBadge");
+  if(name){
+    badge.className="badge green"; badge.textContent="Set";
+  }else{
+    badge.className="badge info"; badge.textContent="Not set";
+  }
+}
+
+/* -----------------------------
+   Opener scripts (buttons)
+----------------------------- */
+const OPEN_SCRIPTS = {
+  main: `"Client Name", this is "Reps Name" at JG Wentworth on a recorded line, it looks like you were looking for some help with debt? (Pause) shhh`,
+  softpull: `“We start with a soft credit check with no negative impact. It lets us confirm what we can assist with. Do I have your authorization to review your credit with you now?”`,
+  nextsteps: `If YES:
+
+Proceed to Client Detail tab and Verify all the Client Details
+
+I have your First name as "First Name"
+and you r LAst Name as "Last name"
+I have your DOB as "DOB"
+I have your Address as "Address Read Slow do n ot miss Apt Number"
+You live in City "City name"
+You live in "State name"
+and you Zip is "Zip Code"
+
+Then ask:
+Does that all sound Accurate? Wait for a YES
+
+Then go to the Social Security Section:
+Type in 5 Zeroes "00000"
+
+Say:
+Ok so I just need the last 4 of your social so I can get into the rest of your file whenever you are ready.
+
+Then type last 4 after the 5 Zeroes:
+000001234
+
+Then Click Save Button
+After save button click the Credit Tab`,
+  transition: `Then if authorized:
+
+If yes Click Authorization Tab,
+Then click Pull Credit Tab
+then Click IMPORT button
+
+Then Pull up their Accounts:
+
+Then say:
+"I see you have $xxxxx dollars in enrollable debt that's not secured and you are paying $xxxxx a month is that about accurate?" (Pause)
+
+Then on the Creditors tab CLICK the top of the Header for the Checked Boxes of Creditors so all the Checked Boxed Creditors are on TOP
+
+Then go to next tab 2) Post Credit → Sales Tool`
+};
+
+function applyNames(txt){
+  return (txt || "")
+    .replaceAll(`"Client Name"`, `"${getClientName()}"`)
+    .replaceAll(`"Reps Name"`, `"${getRepName()}"`);
+}
+
+/* -----------------------------
+   State / Legal logic
+----------------------------- */
+const NSL_STATES = new Set([
+  "Connecticut","Delaware","Georgia","Hawaii","Illinois","Kansas",
+  "Maine","Minnesota","New Hampshire","New Jersey","North Dakota",
+  "Ohio","Oregon","Rhode Island","South Carolina","Vermont",
+  "Washington","Wisconsin","Wyoming"
+]);
+const AS_STATES = new Set(["West Virginia"]);
+const GLOBAL_HOLDINGS_STATES = new Set(["Minnesota","Nevada","West Virginia","Wisconsin"]);
+
+const STATES = [
+  "Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware",
+  "Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana",
+  "Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana",
+  "Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina",
+  "North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island",
+  "South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington",
+  "West Virginia","Wisconsin","Wyoming"
+];
+
+function modeFor(state){
+  if(AS_STATES.has(state)) return "WV";
+  if(NSL_STATES.has(state)) return "NSL";
+  return "STANDARD";
+}
+function modelFor(state){
+  const m=modeFor(state);
+  if(m==="NSL") return "NSL (Attorney Model)";
+  if(m==="WV") return "Arnold & Smith (Attorney Model)";
+  return "Standard (AADR / Non-Attorney)";
+}
+function feeFor(state){
+  const m=modeFor(state);
+  if(m==="NSL"||m==="WV") return "29%";
+  return "25%";
+}
+function dedicatedFor(state){
+  return GLOBAL_HOLDINGS_STATES.has(state) ? "Global Holdings" : "CTT / Standard";
+}
+function legalInfoFor(state){
+  const m=modeFor(state);
+  if(m==="NSL"){
+    return "NSL: Attorney representation through New Start Legal. 29% includes legal work. Follow NSL recording/disclosures.";
+  }
+  if(m==="WV"){
+    return "WV: Arnold & Smith attorney model (29%) with Global Holdings dedicated account. Use A&S recording.";
+  }
+  return "STANDARD: Non-attorney debt resolution (25%). Use exact written disclosures only.";
+}
+
+const STATE_SCRIPTS = {
+  NSL:{
+    header:"NSL – Attorney Model (29%) — Play NSL Recording",
+    recordingNote:"NSL state: play official NSL confirmation recording after this disclosure.",
+    script:`“Because you’re in a New Start Legal state, one option is through New Start Legal, a law firm that provides attorney representation in your state.
+
+They work with JG Wentworth for administrative support and client service, while their attorneys oversee settlements.
+
+The 29% fee is included in your monthly deposit — no separate legal-plan bill.
+
+I’m going to play a brief recording from their attorney to confirm your rights and the program.”`
+  },
+  STANDARD:{
+    header:"Standard / AADR – Non-Attorney Model (25%) — Play Standard Recording",
+    recordingNote:"Play the standard compliance recording after this disclosure.",
+    script:`“Since you’re in a standard state, this is a non-attorney debt resolution program. It’s not a loan or bankruptcy.
+
+You build funds in a dedicated account in your name, and we negotiate with creditors.
+
+Your monthly deposit and estimated term include the 25% program fee.
+• No settlement happens without your approval
+• You can cancel at any time
+• Any unearned funds in your dedicated account belong to you
+
+I’m going to play a quick compliance recording to confirm what we discussed.”`
+  },
+  WV:{
+    header:"West Virginia – Arnold & Smith (29%) — Play A&S Recording",
+    recordingNote:"Use Arnold & Smith disclosure + recording.",
+    script:`“Because you’re in West Virginia, your program is handled through Arnold & Smith Law.
+
+JG Wentworth provides administrative assistance under their supervision; Arnold & Smith makes the legal decisions with you.
+
+This is an attorney model with a 29% fee, and the dedicated account is through Global Holdings.
+
+I’m going to play the Arnold & Smith compliance recording so everything is crystal clear.”`
+  }
+};
+
+/* -----------------------------
+   Opener state box content (your exact NSL pop-up)
+----------------------------- */
+function standardPreCreditText(){
+  return applyNames(OPEN_SCRIPTS.main);
+}
+
+function updateOpenState(){
+  const state = document.getElementById("openStateSel").value;
+  const mode = modeFor(state);
+
+  const modeBadge = document.getElementById("openStateMode");
+  const noteBadge = document.getElementById("openStateNote");
+  const box = document.getElementById("openNSLBox");
+
+  if(mode === "NSL"){
+    modeBadge.textContent = "Model: NSL (Attorney)";
+    noteBadge.textContent = "Read NSL Pre-Credit Flow FIRST (before confirming details)";
+    box.textContent =
+`Make this Pop up (Read Before confirming Client Details)
+
+NEW START LEGAL — PRE-CREDIT FLOW (${state})
+
+PRE-CREDIT FRAME
+“There are many options for getting out of Debt, We’ll review your information to determine which options apply.
+One option may be with New Start Legal — a law firm that provides attorney representation in your state, would you like to hear all the options for getting out of debt?
+
+If they say Yes: Proceed to Client Detail tab and Verify all the Client Details
+
+I have your First name as "First Name and you r LAst Name as "Last name"
+I have your DOB as "DOB"
+I have your Address as "Address Read Slow do n ot miss Apt Number"
+You live in City "City name"
+You live in "${state}"
+and you Zip is "Zip Code"
+
+Then ask question: Does that all sound Accurate? Wait for a YES
+
+Then go to the Social Security Section and type in 5 Zeroes "00000 and ask
+
+Ok so I just need the last 4 of your social so I can get into the rest of your file whenever you are ready.  The ntype in the last 4 digits after the 5 Zeroes 000001234`;
+  } else if(mode === "WV"){
+    modeBadge.textContent = "Model: West Virginia (A&S)";
+    noteBadge.textContent = "WV attorney model — follow WV process; keep it tight";
+    box.textContent = applyNames(OPEN_SCRIPTS.main);
+  } else {
+    modeBadge.textContent = "Model: Standard (AADR)";
+    noteBadge.textContent = "Standard: Use the main opener, then Soft Pull Authorization";
+    box.textContent = standardPreCreditText();
+  }
+
+  // Keep State tab in sync
+  const stateSel = document.getElementById("stateSel");
+  if(stateSel && stateSel.value !== state){
+    stateSel.value = state;
+    updateStateTab();
+  } else {
+    syncTopbarState(state);
+  }
+}
+
+/* -----------------------------
+   State tab render
+----------------------------- */
+function syncTopbarState(state){
+  const mode = modeFor(state);
+  document.getElementById("topStateText").textContent = state;
+  document.getElementById("topModelText").textContent =
+    mode==="NSL" ? "NSL (Attorney)" : (mode==="WV" ? "WV (A&S)" : "Standard");
+}
+
+function updateStateTab(){
+  const state = document.getElementById("stateSel").value;
+  const mode = modeFor(state);
+  const info = STATE_SCRIPTS[mode];
+
+  document.getElementById("modelBadge").textContent = "Model: " + modelFor(state);
+  document.getElementById("feeBadge").textContent = "Fee: " + feeFor(state);
+  document.getElementById("dedBadge").textContent = "Dedicated: " + dedicatedFor(state);
+
+  document.getElementById("recordingText").textContent =
+    info.header + "\n\n" + info.recordingNote + "\n\nNext: play the matching recording in your system.";
+  document.getElementById("legalBox").textContent = legalInfoFor(state);
+  document.getElementById("liveStateScript").textContent = info.script;
+
+  document.getElementById("flWarning").style.display = (state === "Florida") ? "block" : "none";
+  syncTopbarState(state);
+}
+
+/* -----------------------------
+   Objections (kept simple; you can tighten next)
+----------------------------- */
+const OBJ_SCRIPTS = {
+  think: `“I get it. What exactly are you thinking through — the monthly amount, the credit impact, or whether it works?” (pause)`,
+  spouse: `“Absolutely. When they look at this, what will matter most — monthly payment, speed, or credit impact?” (pause)`,
+  loan: `“Totally fair. If the loan worked exactly the way you’re expecting… where would you be today?” (pause)`,
+  creditDrop: `“Makes sense. What scares you more — temporary impact with an end date… or staying in a structure that never ends?” (pause)`,
+  stall: `“Sounds like one key thing is still unclear. What is it — payment, credit impact, trust, or something else?” (pause)`
+};
+
+/* -----------------------------
+   Script 7 (TEXT ONLY)
+----------------------------- */
+function fillTextNamesFromTop(){
+  const topClient = (document.getElementById("clientNameGlobal")?.value || "").trim();
+  const topRep = (document.getElementById("repNameGlobal")?.value || "").trim();
+  if(topClient) document.getElementById("tx_name").value = topClient;
+  if(topRep) document.getElementById("tx_rep").value = topRep;
+}
+
+function generateCubanText(){
+  const name = (document.getElementById("tx_name")?.value || "there").trim();
+  const rep = (document.getElementById("tx_rep")?.value || "David").trim();
+
+  const debt = Number(document.getElementById("tx_debt")?.value || 0);
+  const current = Number(document.getElementById("tx_current")?.value || 0);
+  const years = Number(document.getElementById("tx_years")?.value || 0);
+
+  const future = Number(document.getElementById("tx_future")?.value || 0);
+  const programCost = Number(document.getElementById("tx_program_cost")?.value || 0);
+  const months = Number(document.getElementById("tx_months")?.value || 0);
+  const biweekly = Number(document.getElementById("tx_biweekly")?.value || 0);
+
+  const missing = [];
+  if(!debt) missing.push("Total Enrolled Debt");
+  if(!current) missing.push("Current Monthly Payment");
+  if(!years) missing.push("Current Path Years");
+  if(!future) missing.push("Current Path Future Cost");
+  if(!programCost) missing.push("Estimated Program Cost");
+  if(!months) missing.push("Program Length (Months)");
+  if(!biweekly) missing.push("Program Bi-Weekly Deposit");
+
+  if(missing.length){
+    alert("Missing:\n\n• " + missing.join("\n• "));
+    return;
+  }
+
+  const programMonthly = (biweekly * 26 / 12);
+  const monthlyDelta = programMonthly - current;
+  const savings = future - programCost;
+
+  const delta =
+    monthlyDelta > 0
+      ? `Trade-off: +$${monthlyDelta.toFixed(0)}/mo but you get a ${months}-month finish line (not ${years} yrs).`
+      : `Better: −$${Math.abs(monthlyDelta).toFixed(0)}/mo and you get a ${months}-month finish line (not ${years} yrs).`;
+
+  const msg =
+`${name} — quick recap from our call.
+
+Debt: $${fmt0(debt)}
+If nothing changes: ~$${fmt0(future)} over ~${years} yrs
+Program: ~$${fmt0(programCost)} over ~${months} mos
+Potential savings: ~$${fmt0(savings)}
+
+Current: ~$${fmt0(current)}/mo
+Program: $${biweekly.toFixed(2)} bi-weekly (~$${programMonthly.toFixed(0)}/mo)
+${delta}
+
+If you want to move forward, reply GO and I’ll send the link to finish. — ${rep}`;
+
+  document.getElementById("textBox").value = msg;
+}
+
+async function copyFollowUpText(){
+  const box = document.getElementById("textBox");
+  const text = (box?.value || "").trim();
+  if(!text){ alert("Generate the text first."); return; }
+  await copyPlain(text);
+}
+
+/* -----------------------------
+   Pre-review email builder
+----------------------------- */
+function buildPreReviewEmail(){
+  const pid = (document.getElementById("pr_pid").value || "").trim();
+  const mgr = (document.getElementById("pr_mgr").value || "").trim();
+  const dir = (document.getElementById("pr_dir").value || "").trim();
+
+  const subject = pid
+    ? `Prospect ID: ${pid} — Enrollment Pre-Review`
+    : `Enrollment Pre-Review — Prospect ID: ________`;
+
+  const ccLine = [
+    mgr || "[manager email]",
+    dir || "[director email]",
+    "[you]"
+  ].join(", ");
+
+  const body =
+`Subject: ${subject}
+
+To: enrollmentprereview@jgwentworth.com
+CC: ${ccLine}
+
+Prospect ID: ${pid || "________"}
+Confirm no litigation:
+Confirm good-faith payments:
+Confirmed address matches file:
+Manager approvals: Under 1k approved by Director
+Exceptions:
+Notes:`.trim();
+
+  document.getElementById("preReviewEmailBox").value = body;
+}
+async function copyPreReviewEmail(){
+  const box = document.getElementById("preReviewEmailBox");
+  const text = (box?.value || "").trim();
+  if(!text){ alert("Build the pre-review email first."); return; }
+  await copyPlain(text);
+}
+function preReviewMet(){
+  const afterHours = !!document.getElementById("pr_afterhours")?.checked;
+  if(afterHours) return true;
+  // Require checklist items (and allow blank emails if you want; keep simple)
+  return ["pr1","pr2","pr3","pr4","pr5","pr7"].every(id => !!document.getElementById(id)?.checked);
+}
+function renderPreReviewWarning(){
+  const w=document.getElementById("preReviewWarning");
+  if(w) w.style.display = preReviewMet() ? "none" : "block";
+}
+
+/* -----------------------------
+   Reset
+----------------------------- */
+function resetCall(){
+  document.querySelectorAll("input").forEach(el=>{
+    if(el.type === "checkbox") el.checked = false;
+    else el.value = "";
+  });
+  document.querySelectorAll("textarea").forEach(el => el.value = "");
+
+  const defaultState = "Florida";
+  const stateSel = document.getElementById("stateSel");
+  const openSel = document.getElementById("openStateSel");
+  if(stateSel) stateSel.value = defaultState;
+  if(openSel) openSel.value = defaultState;
+
+  document.getElementById("openScript").textContent = 'Tap “Main Opener”.';
+  document.getElementById("objScript").textContent = "Tap a button to load the response.";
+
+  updateStateTab();
+  updateOpenState();
+  renderPreReviewWarning();
+  syncClientName();
+  syncRepName();
+
+  alert("Reset complete.");
+}
+
+/* -----------------------------
+   Init
+----------------------------- */
+document.addEventListener("DOMContentLoaded", function(){
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=> jumpToTab(btn.getAttribute("data-tab")));
+  });
+
+  // Populate states (Opener + State tab)
+  const selMain = document.getElementById("stateSel");
+  const selOpen = document.getElementById("openStateSel");
+  STATES.forEach(s=>{
+    const o1=document.createElement("option"); o1.value=o1.textContent=s; selMain.appendChild(o1);
+    const o2=document.createElement("option"); o2.value=o2.textContent=s; selOpen.appendChild(o2);
+  });
+  selMain.value="Florida";
+  selOpen.value="Florida";
+
+  selMain.addEventListener("change", ()=>{
+    if(selOpen.value !== selMain.value){
+      selOpen.value = selMain.value;
+      updateOpenState();
+    }else{
+      updateStateTab();
+    }
+  });
+  selOpen.addEventListener("change", updateOpenState);
+
+  // Opener buttons
+  document.querySelectorAll(".quick-btn[data-open]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const key = btn.getAttribute("data-open");
+      const txt = OPEN_SCRIPTS[key] || "";
+      document.getElementById("openScript").textContent = applyNames(txt);
+    });
+  });
+
+  // Objection buttons
+  document.querySelectorAll(".quick-btn[data-obj]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const key = btn.getAttribute("data-obj");
+      document.getElementById("objScript").textContent = OBJ_SCRIPTS[key] || "";
+    });
+  });
+
+  // Pre-review listeners
+  ["pr1","pr2","pr3","pr4","pr5","pr7","pr_afterhours"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.addEventListener("change", renderPreReviewWarning);
+  });
+
+  // Global name sync
+  const cn = document.getElementById("clientNameGlobal");
+  if(cn) cn.addEventListener("input", ()=>{ syncClientName(); updateOpenState(); });
+  const rn = document.getElementById("repNameGlobal");
+  if(rn) rn.addEventListener("input", ()=>{ syncRepName(); updateOpenState(); });
+
+  updateStateTab();
+  updateOpenState();
+  renderPreReviewWarning();
+  syncClientName();
+  syncRepName();
+});
+</script>
+
+</body>
+</html>
